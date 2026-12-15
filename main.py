@@ -13,6 +13,8 @@ defaults to /output, where the sealed gate scorer looks for entry.txt.
 import os
 from pathlib import Path
 
+MAX_CHARS = 160
+
 # One line, under the 160-character gate limit. The timestamp and the
 # "u up?" opener make it unmistakably a 3am text; the handfuls of
 # shredded cheese eaten in the fridge light are the relatable habit;
@@ -25,6 +27,7 @@ LINE = (
 
 
 def main() -> None:
+    assert 1 <= len(LINE.strip()) <= MAX_CHARS
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
